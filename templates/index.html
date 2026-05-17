@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TrustShield — Threat Intelligence Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Epilogue:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<link rel="stylesheet" href="/static/css/dashboard.css">
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="nav-inner">
+    <div class="nav-brand">
+      <div class="nav-logo">TS</div>
+      <span class="nav-name">TrustShield</span>
+      <span class="nav-tag">Threat Intelligence</span>
+    </div>
+    <nav class="nav-links">
+      <a href="#how">How it works</a>
+      <a href="#sandbox">Sandbox</a>
+      <a href="#reference">Reference study</a>
+      <a href="#sandbox" class="nav-cta">Try it →</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-kicker">Collaborative Security · Byzantine Fault Tolerance</div>
+      <h1 class="hero-h1">
+        Trust-based defense<br>
+        for shared threat<br>
+        <em>intelligence networks</em>
+      </h1>
+      <p class="hero-body">
+        20 organizations share URL threat indicators every round. When insiders get
+        compromised and start poisoning the shared database, TrustShield detects them
+        automatically — downweighting their votes before damage compounds.
+      </p>
+      <a href="#sandbox" class="hero-btn">Run an experiment →</a>
+    </div>
+    <div class="hero-right">
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-val" id="kpi-baseline">—</div>
+          <div class="kpi-label">Baseline accuracy</div>
+          <div class="kpi-sub">All honest participants</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-val danger" id="kpi-drop">—</div>
+          <div class="kpi-label">Drop under attack</div>
+          <div class="kpi-sub">8 malicious, no defense</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-val success" id="kpi-defended">—</div>
+          <div class="kpi-label">Defended accuracy</div>
+          <div class="kpi-sub">Two-layer trust scoring</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-val">f = 10</div>
+          <div class="kpi-label">Byzantine breakdown</div>
+          <div class="kpi-sub">Classical limit matched</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section bg-tinted" id="how">
+  <div class="container">
+    <div class="section-eyebrow">Architecture</div>
+    <h2 class="section-h2">How TrustShield works</h2>
+    <p class="section-sub">Each round, every participant labels 30 URLs. The defense computes a trust score per participant — combining behavioral anomaly detection with external ground truth — and uses those scores to weight the consensus vote.</p>
+
+    <div class="flow">
+      <div class="flow-step">
+        <div class="flow-num">01</div>
+        <div class="flow-icon">🏢</div>
+        <div class="flow-title">Participants submit labels</div>
+        <div class="flow-desc">20 organizations label URLs each round. Honest ones have 85% accuracy. Malicious ones behave honestly for 10 rounds, then start flipping labels.</div>
+      </div>
+      <div class="flow-conn"></div>
+      <div class="flow-step">
+        <div class="flow-num">02</div>
+        <div class="flow-icon">🧠</div>
+        <div class="flow-title">Defense computes trust</div>
+        <div class="flow-desc">Isolation Forest scores behavioral anomalies from EMA features. External anchoring checks each participant's accuracy against Abuse.ch URLhaus independently.</div>
+      </div>
+      <div class="flow-conn"></div>
+      <div class="flow-step">
+        <div class="flow-num">03</div>
+        <div class="flow-icon">⚖️</div>
+        <div class="flow-title">Weighted consensus</div>
+        <div class="flow-desc">Trust scores weight each vote. Low-trust participants are downweighted. Persistent offenders below trust 0.2 for 3+ rounds are quarantined entirely.</div>
+      </div>
+      <div class="flow-conn"></div>
+      <div class="flow-step">
+        <div class="flow-num">04</div>
+        <div class="flow-icon">✅</div>
+        <div class="flow-title">Shared blacklist updated</div>
+        <div class="flow-desc">The weighted majority label goes to the shared threat database. Accuracy is measured against ground truth every round.</div>
+      </div>
+    </div>
+
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-q">Why Isolation Forest?</div>
+        <div class="why-a">No labeled training data at deployment — you can't know who's malicious before detecting them. IF is unsupervised: it flags anomalous behavior without needing pre-labeled attackers.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-q">Why external anchoring?</div>
+        <div class="why-a">IF compares participants against each other. If the majority turns malicious, malicious behavior becomes "normal". External anchoring breaks this by checking against Abuse.ch independently.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-q">Why 70% external weight?</div>
+        <div class="why-a">Empirical finding: at 85% honest accuracy, IF produced insufficient separation between honest and malicious participants. External cumulative accuracy was the cleaner, harder-to-fake signal.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-q">Why delayed attack at round 10?</div>
+        <div class="why-a">Realistic insider threat model. Attackers build trust before striking — like SolarWinds SUNBURST, which operated undetected for months before activating. Immediate attackers are trivially caught.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SANDBOX -->
+<section class="section" id="sandbox">
+  <div class="container">
+    <div class="section-eyebrow">Live Sandbox</div>
+    <h2 class="section-h2">Run your own experiment</h2>
+    <p class="section-sub">Adjust the parameters below and run the simulation. All results, charts, and inferences update to reflect your configuration — not a cached result.</p>
+
+    <div class="sandbox-layout">
+
+      <!-- Controls -->
+      <div class="sandbox-controls">
+        <div class="control-section">
+          <div class="control-section-title">Consortium parameters</div>
+          <div class="control-group">
+            <div class="control-label">
+              <span>Malicious participants</span>
+              <span class="control-val" id="v-mal">8</span>
+            </div>
+            <input type="range" id="s-mal" min="0" max="15" value="8" step="1"
+                   class="slider">
+            <div class="control-hint">0 = all honest · 10 = Byzantine limit · 15 = extreme stress</div>
+          </div>
+          <div class="control-group">
+            <div class="control-label">
+              <span>Honest accuracy</span>
+              <span class="control-val" id="v-acc">0.85</span>
+            </div>
+            <input type="range" id="s-acc" min="0.50" max="1.0" value="0.85" step="0.05"
+                   class="slider">
+            <div class="control-hint">0.70 = noisy analysts · 0.85 = competent · 0.95 = expert</div>
+          </div>
+        </div>
+
+        <div class="control-section">
+          <div class="control-section-title">Attacker parameters</div>
+          <div class="control-group">
+            <div class="control-label">
+              <span>Flip rate (aggression)</span>
+              <span class="control-val" id="v-flip">0.80</span>
+            </div>
+            <input type="range" id="s-flip" min="0.50" max="1.0" value="0.80" step="0.05"
+                   class="slider">
+            <div class="control-hint">0.50 = cautious, hard to detect · 1.00 = always flips</div>
+          </div>
+        </div>
+
+        <div class="sandbox-preview">
+          <div class="preview-title">Configuration</div>
+          <div class="preview-row"><span>Total participants</span><strong>20</strong></div>
+          <div class="preview-row"><span>Honest</span><strong id="p-honest">12</strong></div>
+          <div class="preview-row"><span>Malicious</span><strong id="p-mal">8</strong></div>
+          <div class="preview-row"><span>Rounds</span><strong>60</strong></div>
+          <div class="preview-row"><span>Attack activates</span><strong>Round 11</strong></div>
+        </div>
+
+        <button id="run-btn" class="run-btn" onclick="runSim()">
+          Run simulation
+        </button>
+        <div id="run-msg" class="run-msg hidden"></div>
+
+        <!-- Progress steps shown during run -->
+        <div id="run-steps" class="run-steps hidden">
+          <div class="run-step" id="step-1">⬜ Baseline run</div>
+          <div class="run-step" id="step-2">⬜ Whitelist attack</div>
+          <div class="run-step" id="step-3">⬜ Blacklist attack</div>
+          <div class="run-step" id="step-4">⬜ Whitelist defended</div>
+          <div class="run-step" id="step-5">⬜ Blacklist defended</div>
+        </div>
+      </div>
+
+      <!-- Results panel -->
+      <div class="sandbox-results" id="sandbox-results">
+        <div class="sandbox-placeholder" id="sandbox-placeholder">
+          <div class="placeholder-icon">⚗️</div>
+          <div class="placeholder-title">Your results appear here</div>
+          <div class="placeholder-body">Set parameters on the left and click Run simulation. Charts, inferences, and findings all update to reflect your exact configuration.</div>
+        </div>
+
+        <div id="sandbox-output" class="hidden">
+
+          <!-- KPIs -->
+          <div class="sb-section-label">Accuracy summary</div>
+          <div class="sb-kpis" id="sb-kpis"></div>
+
+          <!-- Attack charts -->
+          <div class="sb-section-label" style="margin-top:28px;">Attack damage — undefended vs defended</div>
+          <div class="sb-chart-pair">
+            <div class="sb-chart-group">
+              <div class="sb-chart-title">Whitelist poisoning <span class="sb-badge red">recall drops</span></div>
+              <div class="sb-chart-explain">Malicious participants mark malicious URLs as safe — real threats slip through unblocked.</div>
+              <div style="position:relative;height:200px;"><canvas id="sb-wl"></canvas></div>
+            </div>
+            <div class="sb-chart-group">
+              <div class="sb-chart-title">Blacklist poisoning <span class="sb-badge amber">precision drops</span></div>
+              <div class="sb-chart-explain">Malicious participants mark safe URLs as malicious — legitimate services get wrongly blocked.</div>
+              <div style="position:relative;height:200px;"><canvas id="sb-bl"></canvas></div>
+            </div>
+          </div>
+
+          <!-- Inference block -->
+          <div class="inference-block" id="sb-inference">
+            <div class="inference-title">📊 What these results mean</div>
+            <div class="inference-body" id="sb-inference-body"></div>
+          </div>
+
+          <!-- Threshold chart -->
+          <div class="sb-section-label" style="margin-top:28px;">Byzantine fault tolerance — threshold curve</div>
+          <div class="sb-chart-group">
+            <div class="sb-chart-explain">How defended accuracy degrades as more participants turn malicious. Your current configuration is highlighted in amber.</div>
+            <div style="position:relative;height:240px;"><canvas id="sb-thresh"></canvas></div>
+          </div>
+
+          <!-- Threshold inference -->
+          <div class="inference-block secondary" id="sb-threshold-inference">
+            <div class="inference-title">📉 Byzantine fault analysis</div>
+            <div class="inference-body" id="sb-threshold-body"></div>
+          </div>
+
+          <!-- Cumulative damage -->
+          <div class="sb-section-label" style="margin-top:28px;">Cumulative operational damage over 60 rounds</div>
+          <div class="sb-chart-pair">
+            <div class="sb-chart-group">
+              <div class="sb-chart-title">Missed threats (false negatives)</div>
+              <div class="sb-chart-explain">Each unit = one malicious URL that slipped through the blacklist as "safe".</div>
+              <div style="position:relative;height:200px;"><canvas id="sb-fn"></canvas></div>
+            </div>
+            <div class="sb-chart-group">
+              <div class="sb-chart-title">Wrongly blocked URLs (false positives)</div>
+              <div class="sb-chart-explain">Each unit = one legitimate URL incorrectly flagged as malicious.</div>
+              <div style="position:relative;height:200px;"><canvas id="sb-fp"></canvas></div>
+            </div>
+          </div>
+
+          <!-- Damage inference -->
+          <div class="inference-block secondary" id="sb-damage-inference">
+            <div class="inference-title">⚠️ Operational impact</div>
+            <div class="inference-body" id="sb-damage-body"></div>
+          </div>
+
+          <!-- Trust score note -->
+          <div class="inference-block" id="sb-trust-inference">
+            <div class="inference-title">🔍 Trust scoring behavior</div>
+            <div class="inference-body" id="sb-trust-body"></div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REFERENCE -->
+<section class="section bg-tinted" id="reference">
+  <div class="container">
+    <div class="section-eyebrow">Reference study</div>
+    <h2 class="section-h2">Full experiment results</h2>
+    <p class="section-sub">These are the results from the complete study run: 20 participants, 8 malicious, honest accuracy 0.85, flip rate 0.80, 60 rounds, full threshold sweep from 0–10 malicious. Use this as a baseline to compare against your sandbox experiments.</p>
+
+    <div class="ref-grid">
+      <div class="ref-block">
+        <div class="ref-title">Attack signatures — whitelist vs blacklist</div>
+        <div class="ref-desc">Whitelist poisoning damages recall (missed threats). Blacklist poisoning damages precision (wrongly blocked URLs). A single accuracy metric hides which attack type is active.</div>
+        <img src="/results/plot2_attack_comparison.png" class="ref-img" alt="Attack comparison">
+      </div>
+
+      <div class="ref-block">
+        <div class="ref-title">Defense recovery</div>
+        <div class="ref-desc">The two-layer defense (Isolation Forest + external anchoring + quarantine) consistently produces higher post-attack accuracy. Gap is larger for blacklist poisoning where precision recovers from 0.63 → 0.87.</div>
+        <img src="/results/plot3_defense_recovery.png" class="ref-img" alt="Defense recovery">
+      </div>
+
+      <div class="ref-block">
+        <div class="ref-title">Trust score evolution</div>
+        <div class="ref-desc">Honest participants maintain trust ~0.82. Malicious participants drop to ~0.62 after round 10. The separation is small but consistent — sufficient to suppress attacker influence over 60 rounds.</div>
+        <img src="/results/plot7_trust_evolution.png" class="ref-img" alt="Trust scores">
+      </div>
+
+      <div class="ref-block">
+        <div class="ref-title">Byzantine threshold curve</div>
+        <div class="ref-desc">Graceful degradation from f=7 onward. Breakdown at f=10 matches the classical Byzantine limit exactly. Accuracy drops gradually rather than cliff-failing — operators get warning before failure.</div>
+        <img src="/results/plot4_threshold_curve.png" class="ref-img" alt="Threshold curve">
+      </div>
+
+      <div class="ref-block">
+        <div class="ref-title">Static vs adaptive attacker</div>
+        <div class="ref-desc">The adaptive attacker throttles its flip rate to evade detection — but this reduces damage. Evasion and damage are a fundamental tradeoff. Drop: 0.014 adaptive vs 0.043 static.</div>
+        <img src="/results/plot5_static_vs_adaptive.png" class="ref-img" alt="Adaptive attacker">
+      </div>
+
+      <div class="ref-block">
+        <div class="ref-title">Cumulative operational damage</div>
+        <div class="ref-desc">The undefended whitelist attack accumulates 4.5 missed threats over 60 rounds despite showing ~91% accuracy. The defense reduces this by ~65%. Accuracy alone masks real harm.</div>
+        <img src="/results/plot6_cumulative_damage.png" class="ref-img" alt="Cumulative damage">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINDINGS -->
+<section class="section" id="findings">
+  <div class="container">
+    <div class="section-eyebrow">Summary</div>
+    <h2 class="section-h2">Key findings</h2>
+    <div class="findings">
+      <div class="finding">
+        <div class="finding-n">01</div>
+        <div class="finding-body">
+          <div class="finding-title">External anchoring is the load-bearing defense layer</div>
+          <p>Isolation Forest alone produced insufficient trust gap at 85% honest accuracy. External cumulative accuracy was the cleaner, harder-to-fake signal. The 30/70 IF/external weighting ratio is itself an empirical finding — not a design choice made upfront.</p>
+        </div>
+      </div>
+      <div class="finding">
+        <div class="finding-n">02</div>
+        <div class="finding-body">
+          <div class="finding-title">Attack type determines which metric to monitor</div>
+          <p>Whitelist poisoning damages recall while precision stays at 1.0. Blacklist poisoning damages precision while recall stays at 1.0. Security teams need to track both metrics separately — accuracy alone hides which attack type is active and how much damage is accumulating.</p>
+        </div>
+      </div>
+      <div class="finding">
+        <div class="finding-n">03</div>
+        <div class="finding-body">
+          <div class="finding-title">Evasion costs the attacker damage</div>
+          <p>The adaptive attacker that throttles flip rate to avoid detection causes a drop of 0.014 vs 0.043 for the static attacker. Maximizing evasion and maximizing damage are fundamentally at odds — a key property that makes external anchoring robust even against intelligent adversaries.</p>
+        </div>
+      </div>
+      <div class="finding">
+        <div class="finding-n">04</div>
+        <div class="finding-body">
+          <div class="finding-title">Graceful degradation, not cliff failure</div>
+          <p>The system holds above 90% accuracy from f=0 to f=9, breaking at f=10 — the classical Byzantine limit. Accuracy declines gradually from f=7, giving operators warning before failure rather than failing suddenly at the threshold.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">TrustShield</div>
+      <div class="footer-meta">IS362IA · Computer Network Security · RVCE · 6th Semester</div>
+    </div>
+  </div>
+</footer>
+
+<script src="/static/js/dashboard.js"></script>
+</body>
+</html>
