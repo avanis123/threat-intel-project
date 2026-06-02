@@ -20,3 +20,32 @@ results/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Virtual environment
+venv/
+.env
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Generated results and data
+results/
+data/
+*.pdf
+*.csv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Exports and local artifacts
+*.json
+*.log

@@ -159,32 +159,40 @@ def api_run():
     with open("run_config.json", "w") as f:
         json.dump(config, f)
 
-    try:
-        result = subprocess.run(
-            [sys.executable, "-u", "sandbox_run.py", "--config", "run_config.json"],
-            capture_output=True,
-            timeout=360,
-            cwd=os.path.dirname(os.path.abspath(__file__)),
-            env={**os.environ, "PYTHONIOENCODING": "utf-8", "PYTHONUTF8": "1"},
-        )
-        stdout = result.stdout.decode("utf-8", errors="replace")
-        stderr = result.stderr.decode("utf-8", errors="replace")
+    env = {**os.environ, "PYTHONIOENCODING": "utf-8", "PYTHONUTF8": "1"}
 
-        if result.returncode != 0:
-            return jsonify({
-                "error":  "Simulation failed",
-                "detail": stderr[-2000:],
-            }), 500
+    try:
+        # Step 1 — sandbox run (5 phases)
+        r1 = subprocess.run(
+            [sys.executable, "-u", "sandbox_run.py", "--config", "run_config.json"],
+            capture_output=True, timeout=360,
+            cwd=os.path.dirname(os.path.abspath(__file__)), env=env,
+        )
+        stdout1 = r1.stdout.decode("utf-8", errors="replace")
+        stderr1 = r1.stderr.decode("utf-8", errors="replace")
+        if r1.returncode != 0:
+            return jsonify({"error": "Simulation failed", "detail": stderr1[-2000:]}), 500
+
+        # Step 2 — sensitivity run (4 accuracy levels × 3 phases)
+        r2 = subprocess.run(
+            [sys.executable, "-u", "sensitivity_run.py", "--config", "run_config.json"],
+            capture_output=True, timeout=600,
+            cwd=os.path.dirname(os.path.abspath(__file__)), env=env,
+        )
+        stdout2 = r2.stdout.decode("utf-8", errors="replace")
+        # Don't fail the whole request if sensitivity fails — sandbox data is still valid
+        if r2.returncode != 0:
+            stderr2 = r2.stderr.decode("utf-8", errors="replace")
+            print(f"[sensitivity] warning: {stderr2[-500:]}")
+
     except subprocess.TimeoutExpired:
-        return jsonify({"error": "Simulation timed out (>6 min)"}), 500
+        return jsonify({"error": "Simulation timed out (>10 min)"}), 500
 
     return jsonify({
         "status":  "ok",
-        "message": "Simulation complete",
+        "message": "Simulation + sensitivity complete",
         "config":  config,
-        "stdout":  stdout[-500:],
     })
-
 
 @app.route("/api/run-debug", methods=["POST"])
 def api_run_debug():
@@ -253,6 +261,23 @@ def api_sandbox_threshold():
         {"n_malicious": k, "avg_accuracy": v}
         for k, v in sorted(reference.items())
     ])
+
+@app.route("/api/sensitivity")
+def api_sensitivity():
+    """Return sensitivity analysis results if available."""
+    path = "sensitivity_results.json"
+    if not os.path.exists(path):
+        return jsonify({"available": False, "message": "Run python sensitivity_run.py to generate sensitivity data."})
+    with open(path) as f:
+        data = json.load(f)
+
+    # The sensitivity file stores metadata plus the actual result list.
+    return jsonify({
+        "available": True,
+        "n_malicious": data.get("n_malicious"),
+        "flip_rate": data.get("flip_rate"),
+        "results": data.get("results", data),
+    })
 
 
 if __name__ == "__main__":

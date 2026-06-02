@@ -75,13 +75,7 @@ class DefenseEngine:
     # ── Public interface ──────────────────────────────────────────────────────
 
     def update(self, sim_round, db_round, ground_truth):
-        """
-        Main entry point. Call once per round after run_round() writes to DB.
-
-        Returns trust_scores: dict {participant_id: float}
-        During cold start (sim_round <= 5), returns equal weights (1.0).
-        IF needs at least a few rounds of history to be meaningful.
-        """
+        
         if sim_round <= 5:
             # Cold start — not enough history for IF, use equal weights
             return {pid: 1.0 for pid in self.participant_ids}

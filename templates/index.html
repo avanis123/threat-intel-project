@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Epilogue:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <link rel="stylesheet" href="/static/css/dashboard.css">
 </head>
 <body>
@@ -23,6 +24,8 @@
       <a href="#how">How it works</a>
       <a href="#sandbox">Sandbox</a>
       <a href="#reference">Reference study</a>
+      <a href="#policy">Policy</a>
+      <a href="#sensitivity">Sensitivity</a>
       <a href="#sandbox" class="nav-cta">Try it →</a>
     </nav>
   </div>
@@ -185,6 +188,19 @@
           <div class="preview-row"><span>Attack activates</span><strong>Round 11</strong></div>
         </div>
 
+        <!-- saved scenarios removed -->
+
+        <div class="history-manager">
+          <div class="history-title">Run history</div>
+          <div class="history-row">
+            <select id="history-a"></select>
+            <select id="history-b"></select>
+            <button class="secondary-btn" onclick="compareHistory()">Compare</button>
+          </div>
+          <div id="history-list" class="history-list"></div>
+          <div id="compare-summary" class="compare-summary hidden"></div>
+        </div>
+
         <button id="run-btn" class="run-btn" onclick="runSim()">
           Run simulation
         </button>
@@ -192,12 +208,16 @@
 
         <!-- Progress steps shown during run -->
         <div id="run-steps" class="run-steps hidden">
-          <div class="run-step" id="step-1">⬜ Baseline run</div>
-          <div class="run-step" id="step-2">⬜ Whitelist attack</div>
-          <div class="run-step" id="step-3">⬜ Blacklist attack</div>
-          <div class="run-step" id="step-4">⬜ Whitelist defended</div>
-          <div class="run-step" id="step-5">⬜ Blacklist defended</div>
-        </div>
+        <div class="run-step" id="step-1">⬜ Baseline run</div>
+        <div class="run-step" id="step-2">⬜ Whitelist attack</div>
+        <div class="run-step" id="step-3">⬜ Blacklist attack</div>
+        <div class="run-step" id="step-4">⬜ Whitelist defended</div>
+        <div class="run-step" id="step-5">⬜ Blacklist defended</div>
+        <div class="run-step" id="step-6">⬜ Sensitivity: acc=0.60</div>
+        <div class="run-step" id="step-7">⬜ Sensitivity: acc=0.70</div>
+        <div class="run-step" id="step-8">⬜ Sensitivity: acc=0.85</div>
+        <div class="run-step" id="step-9">⬜ Sensitivity: acc=0.95</div>
+      </div>
       </div>
 
       <!-- Results panel -->
@@ -210,8 +230,24 @@
 
         <div id="sandbox-output" class="hidden">
 
+          <!-- Executive summary -->
+          <div class="summary-card" id="sb-summary">
+            <div class="summary-label">Scenario verdict</div>
+            <div class="summary-heading-row">
+              <div class="summary-heading" id="sb-summary-heading">Run the sandbox to see the verdict</div>
+              <div id="sb-summary-pill" class="status-pill status-moderate">Pending</div>
+            </div>
+            <div class="summary-body" id="sb-summary-body">This summary highlights whether the current configuration is safe, marginal, or at risk. It gives a non-technical examiner a quick conclusion without reading charts.</div>
+          </div>
+
           <!-- KPIs -->
           <div class="sb-section-label">Accuracy summary</div>
+          <div class="report-actions">
+            <button class="secondary-btn" onclick="downloadReport()">Export run report</button>
+            <button class="secondary-btn" onclick="downloadCSVReport()">Download summary CSV</button>
+            <button class="secondary-btn" onclick="downloadPDFSummary()">Download PDF summary</button>
+            <button class="secondary-btn" onclick="downloadConfig()">Download config</button>
+          </div>
           <div class="sb-kpis" id="sb-kpis"></div>
 
           <!-- Attack charts -->
@@ -275,6 +311,12 @@
             <div class="inference-body" id="sb-trust-body"></div>
           </div>
 
+          <!-- Recommendations -->
+          <div id="sb-rec-section" class="hidden">
+            <div class="sb-section-label" style="margin-top:28px;">💡 What to try next</div>
+            <div id="sb-recommendations" class="rec-grid"></div>
+          </div>
+
         </div>
       </div>
     </div>
@@ -324,6 +366,115 @@
         <div class="ref-desc">The undefended whitelist attack accumulates 4.5 missed threats over 60 rounds despite showing ~91% accuracy. The defense reduces this by ~65%. Accuracy alone masks real harm.</div>
         <img src="/results/plot6_cumulative_damage.png" class="ref-img" alt="Cumulative damage">
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- POLICY RECOMMENDATIONS -->
+<section class="section" id="policy">
+  <div class="container">
+    <div class="section-eyebrow">Operational Guidance</div>
+    <h2 class="section-h2">Policy recommendations for real ISACs</h2>
+    <p class="section-sub">Translating simulation findings into concrete guidance for security teams running collaborative threat intelligence sharing platforms.</p>
+
+    <div class="policy-grid">
+
+      <div class="policy-card">
+        <div class="policy-num">01</div>
+        <div class="policy-content">
+          <div class="policy-title">Monitor precision and recall separately — never accuracy alone</div>
+          <div class="policy-body">Accuracy is a single number that hides which attack is happening. A network showing 91% accuracy could be under active whitelist poisoning with recall down to 0.85 — 15% of all malicious URLs clearing as safe. Set alerts on both precision and recall independently. A sustained recall drop below 0.90 should trigger investigation of whitelist poisoning. A precision drop below 0.90 signals blacklist poisoning. Neither would have been visible from accuracy alone.</div>
+          <div class="policy-metric">Threshold: Recall &lt; 0.90 → investigate whitelist attack · Precision &lt; 0.90 → investigate blacklist attack</div>
+        </div>
+      </div>
+
+      <div class="policy-card">
+        <div class="policy-num">02</div>
+        <div class="policy-content">
+          <div class="policy-title">Track cumulative false negatives, not just per-round accuracy</div>
+          <div class="policy-body">Per-round accuracy snapshots understate cumulative operational harm. A system showing 93% average accuracy under whitelist attack is still accumulating missed threats every round. Implement a rolling FN and FP counter that resets weekly. A consortium that has missed 5+ malicious URLs in the past week should treat it as an active incident regardless of what the accuracy dashboard shows. This simulation showed 4.5 cumulative missed threats over 60 rounds at 91.5% average accuracy.</div>
+          <div class="policy-metric">Threshold: Cumulative FN &gt; 3 in 20 rounds → escalate to incident response</div>
+        </div>
+      </div>
+
+      <div class="policy-card">
+        <div class="policy-num">03</div>
+        <div class="policy-content">
+          <div class="policy-title">Enforce a trust probationary period for new members</div>
+          <div class="policy-body">Our simulation showed malicious participants building trust honestly for 10 rounds before activating. New consortium members should start with reduced vote weight (e.g. 0.5) for the first 20 rounds regardless of their submissions. Full trust should only be granted after a sustained track record of high external accuracy against known ground-truth feeds. This doesn't penalise honest new members significantly — majority vote absorbs the reduced weight — but it limits the damage a sleeper attacker can cause during their trust-building phase.</div>
+          <div class="policy-metric">Policy: New member vote weight = 0.5 for first 20 rounds, then promote based on external accuracy</div>
+        </div>
+      </div>
+
+      <div class="policy-card">
+        <div class="policy-num">04</div>
+        <div class="policy-content">
+          <div class="policy-title">Maintain an independent external ground-truth feed</div>
+          <div class="policy-body">External anchoring is the most robust detection signal — more reliable than peer-comparison alone. Real platforms should maintain subscription to at least one independent reputation feed (Abuse.ch URLhaus, VirusTotal, Spamhaus) and continuously score each member's submissions against it. This is the signal that catches even adaptive attackers who throttle their flip rate to avoid peer-detection. The key property: cumulative external accuracy cannot be reset by brief honest behavior — it accumulates over the member's entire history.</div>
+          <div class="policy-metric">Requirement: External feed coverage of at least 40% of submitted URLs for anchoring to be statistically meaningful</div>
+        </div>
+      </div>
+
+      <div class="policy-card">
+        <div class="policy-num">05</div>
+        <div class="policy-content">
+          <div class="policy-title">Set consortium size governance before reaching the Byzantine limit</div>
+          <div class="policy-body">The simulation proved the classical Byzantine limit is real and tight: at f=10 of n=20 (50%), no trust-based defence can maintain reliable consensus. ISACs must enforce governance policies that prevent the malicious fraction from approaching n/2 before defence fails. Practical measures: mandatory incident reporting when a member is breached, automatic suspension of voting rights pending investigation, and an override mechanism for the consortium coordinator to quarantine members manually. The simulation shows warning signs from f=7 — build automated alerts at this threshold.</div>
+          <div class="policy-metric">Alert at 35% malicious fraction (f=7/n=20). Suspend voting rights at 40% (f=8/n=20) pending investigation</div>
+        </div>
+      </div>
+
+      <div class="policy-card">
+        <div class="policy-num">06</div>
+        <div class="policy-content">
+          <div class="policy-title">Use a 3-round quarantine trigger, not a single-round ban</div>
+          <div class="policy-body">Immediate quarantine on a single anomalous round generates too many false positives. Honest participants at 70–85% accuracy will occasionally have a bad round. The simulation's 3-round consecutive threshold before quarantine balances detection speed against false positive rate. Recovery requires 5 rounds of high agreement rate before re-admission, with a probationary trust cap. This hysteresis prevents attackers from rapidly oscillating between honest and poisoning behavior to game the quarantine trigger.</div>
+          <div class="policy-metric">Quarantine trigger: trust &lt; 0.2 for 3 consecutive rounds · Recovery: agreement rate &gt; 0.8 for 5 rounds</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SENSITIVITY ANALYSIS -->
+<section class="section" id="sensitivity">
+  <div class="container">
+    <div class="section-eyebrow">Sensitivity Analysis</div>
+    <h2 class="section-h2">How honest participant capability affects resilience</h2>
+    <p class="section-sub" id="sens-subtitle">The same 8 malicious participants and 0.80 flip rate — but varying how accurate the honest participants are. Run a sandbox experiment to update this with your configuration.</p>
+
+    <div id="sensitivity-unavailable" class="sens-unavailable hidden">
+      <div class="sens-icon">⚗️</div>
+      <div class="sens-title">Sensitivity data not yet generated</div>
+      <div class="sens-body">Run <code>python sensitivity_run.py</code> in your terminal (~6 minutes). Results will appear here automatically when complete. This runs 4 configurations × 3 phases each.</div>
+    </div>
+
+    <div id="sensitivity-table" class="hidden">
+      <table id="sens-table">
+        <thead>
+          <tr>
+            <th>Configuration</th>
+            <th>Baseline accuracy</th>
+            <th>Attack accuracy</th>
+            <th>Defended accuracy</th>
+            <th>Accuracy drop</th>
+            <th>Defence recovery</th>
+            <th>Trust gap</th>
+            <th>Resilience</th>
+          </tr>
+        </thead>
+        <tbody id="sens-tbody"></tbody>
+      </table>
+
+      <div class="sens-chart-wrap">
+        <div class="chart-label">Baseline vs attack vs defended accuracy across honest accuracy levels</div>
+        <div style="position:relative;height:280px;margin-top:12px;">
+          <canvas id="sens-chart"></canvas>
+        </div>
+      </div>
+
+      <div class="sens-insight" id="sens-insight"></div>
     </div>
   </div>
 </section>

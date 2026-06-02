@@ -1,0 +1,1536 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>TrustShield-Research-and-Viva-Guide.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> or <div class="page"></div> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="trustshield-research-walkthrough-system-analysis-and-viva-preparation-guide">TrustShield: Research Walkthrough, System Analysis, and Viva Preparation Guide</h1>
+<p><strong>Document type:</strong> Technical report · Teaching monograph · Architecture review<br>
+<strong>Project:</strong> TrustShield — Collaborative Threat Intelligence Simulation</p>
+<hr>
+<h2 id="table-of-contents">Table of Contents</h2>
+<ol>
+<li><a href="#section-1--high-level-project-understanding">High-Level Project Understanding</a></li>
+<li><a href="#section-2--theoretical-foundations">Theoretical Foundations</a></li>
+<li><a href="#section-3--system-architecture">System Architecture</a></li>
+<li><a href="#section-4--complete-codebase-walkthrough">Complete Codebase Walkthrough</a></li>
+<li><a href="#section-5--understanding-the-simulation">Understanding the Simulation</a></li>
+<li><a href="#section-6--experimental-analysis">Experimental Analysis</a></li>
+<li><a href="#section-7--critical-review">Critical Review</a></li>
+<li><a href="#appendices">Appendices</a></li>
+</ol>
+<hr>
+<h1 id="section-1--high-level-project-understanding">Section 1 — High-Level Project Understanding</h1>
+<h2 id="11-what-this-project-is-fundamentally-trying-to-achieve">1.1 What This Project Is Fundamentally Trying to Achieve</h2>
+<p>TrustShield is <strong>not</strong> primarily a machine-learning system that classifies individual URLs from lexical or network features. At its core, it is a <strong>discrete-time, multi-agent simulation</strong> of a <strong>collaborative threat-intelligence consortium</strong>: many organizations repeatedly submit binary judgments (“malicious” vs “safe”) on URLs, and a <strong>shared consensus</strong> becomes the operational blacklist that downstream security controls may consume.</p>
+<p>The fundamental research question is:</p>
+<blockquote>
+<p><strong>When some consortium members are compromised and deliberately poison shared intelligence, can a trust-based defense preserve collective labeling quality—and how does that quality degrade as the number of attackers approaches classical Byzantine limits?</strong></p>
+</blockquote>
+<p>Success in this project means demonstrating, under controlled and reproducible conditions, that:</p>
+<ol>
+<li>A honest consortium can maintain high collective accuracy (baseline).</li>
+<li>Insider poisoning measurably corrupts consensus (attack phases).</li>
+<li>A defense combining <strong>behavioral anomaly detection</strong> and <strong>external reputation anchoring</strong> reduces damage (defended phases).</li>
+<li><strong>Adaptive adversaries</strong> face a tradeoff between evasion and harm.</li>
+<li>System resilience exhibits a <strong>graceful degradation curve</strong> as malicious membership increases, comparable to—or interpretable alongside—<strong>Byzantine fault tolerance</strong> theory.</li>
+</ol>
+<h2 id="12-the-real-world-cybersecurity-problem">1.2 The Real-World Cybersecurity Problem</h2>
+<p>Modern defenders depend on <strong>shared indicators of compromise (IOCs)</strong>—hashes, IPs, domains, URLs—distributed faster than any single organization can discover threats alone. ISACs (Information Sharing and Analysis Centers), vendor threat feeds, government advisories, and industry blocklists form an ecosystem where <strong>trust in the source</strong> is as important as trust in the indicator itself.</p>
+<h3 id="failure-modes-that-matter">Failure modes that matter</h3>
+<table>
+<thead>
+<tr>
+<th>Failure mode</th>
+<th>Real-world manifestation</th>
+<th>TrustShield analogue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>False negative (FN)</strong></td>
+<td>Malicious URL labeled safe → not blocked → breach</td>
+<td>Whitelist poisoning</td>
+</tr>
+<tr>
+<td><strong>False positive (FP)</strong></td>
+<td>Benign URL labeled malicious → blocked → outage</td>
+<td>Blacklist poisoning</td>
+</tr>
+<tr>
+<td><strong>Source compromise</strong></td>
+<td>Insider or breached partner feeds bad data</td>
+<td>Malicious <code>Participant</code></td>
+</tr>
+<tr>
+<td><strong>Slow-burn insider</strong></td>
+<td>Attacker behaves well, then activates</td>
+<td>Attack starts round 11</td>
+</tr>
+<tr>
+<td><strong>Evasion</strong></td>
+<td>Attacker minimizes obvious anomalies</td>
+<td>Adaptive flip-rate throttle</td>
+</tr>
+<tr>
+<td><strong>Collusion / majority capture</strong></td>
+<td>Many bad sources outvote good ones</td>
+<td>8–10 of 20 malicious</td>
+</tr>
+</tbody>
+</table>
+<p>The project abstracts away HTTP crawling, sandbox detonation, and DNS resolution. Instead it asks: <strong>given that labels exist, what happens to collective truth when voters lie—and can you detect and down-weight them before operational damage accumulates?</strong></p>
+<h2 id="13-threat-landscape-modeled">1.3 Threat Landscape Modeled</h2>
+<p>TrustShield models an <strong>insider-threat / compromised-partner</strong> scenario within a <strong>closed consortium</strong>, not an external attacker flooding the network with packets.</p>
+<pre class="hljs"><code><div>                    ┌─────────────────────────────────────┐
+                    │   Shared threat intelligence pool    │
+                    │   (consensus labels per URL/round)   │
+                    └─────────────────┬───────────────────┘
+                                      │
+         ┌────────────────────────────┼────────────────────────────┐
+         ▼                            ▼                            ▼
+   ┌───────────┐               ┌───────────┐               ┌───────────┐
+   │ Org A     │               │ Org B     │               │ Org C     │
+   │ (honest)  │               │ (honest)  │               │ (malicious)│
+   └───────────┘               └───────────┘               └───────────┘
+</div></code></pre>
+<p><strong>Not modeled explicitly:</strong> APT lateral movement, malware C2 on the wire, zero-day exploitation, certificate fraud, or federated learning poisoning at the gradient level. <strong>Modeled implicitly:</strong> label-flipping attacks on a shared database—the canonical <em>data poisoning</em> problem in collaborative security feeds.</p>
+<h2 id="14-real-world-scenarios-this-resembles">1.4 Real-World Scenarios This Resembles</h2>
+<ol>
+<li><strong>Compromised threat-feed vendor</strong> — A supplier’s feed silently marks malware domains as benign (whitelist) or blocks competitor/CDN domains (blacklist).</li>
+<li><strong>SolarWinds-style long dwell</strong> — Adversary maintains plausible behavior, then activates harmful updates after trust is established (<code>ATTACK_START_ROUND = 10</code>).</li>
+<li><strong>ISAC member breach</strong> — One member’s SOC integration is taken over; false indicators propagate to partners using majority aggregation.</li>
+<li><strong>Blocklist poisoning for disruption</strong> — Competitors or activists cause false blocks (precision collapse).</li>
+<li><strong>Blocklist poisoning for stealth</strong> — Attackers let threats through (recall collapse) while headline “accuracy” still looks acceptable.</li>
+</ol>
+<h2 id="15-academic-and-technical-demonstration-value">1.5 Academic and Technical Demonstration Value</h2>
+<table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>What the project demonstrates</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Security</strong></td>
+<td>Data poisoning breaks consensus; attack type determines <em>which</em> metric fails</td>
+</tr>
+<tr>
+<td><strong>Distributed systems</strong></td>
+<td>Weighted voting, quorum intuition, f &lt; n/2 style limits</td>
+</tr>
+<tr>
+<td><strong>ML / statistics</strong></td>
+<td>Unsupervised anomaly detection (Isolation Forest) + reputation scoring</td>
+</tr>
+<tr>
+<td><strong>Experimental method</strong></td>
+<td>Phased ablation: baseline → attack → defense → adaptive → sweep</td>
+</tr>
+<tr>
+<td><strong>Human factors</strong></td>
+<td>Imperfect honest analysts (<code>HONEST_ACCURACY = 0.85</code>)</td>
+</tr>
+<tr>
+<td><strong>Science communication</strong></td>
+<td>Dashboard translates metrics into operational narratives</td>
+</tr>
+</tbody>
+</table>
+<h2 id="16-why-the-simulation-is-meaningful">1.6 Why the Simulation Is Meaningful</h2>
+<p>A live consortium experiment with real compromised organizations is unethical and impractical. Simulation provides:</p>
+<ul>
+<li><strong>Reproducibility</strong> (fixed seed, frozen <code>ground_truth.csv</code>)</li>
+<li><strong>Ground-truth evaluation</strong> (oracle labels for metrics—impossible in pure production)</li>
+<li><strong>Parameter sweeps</strong> (malicious count 0–10)</li>
+<li><strong>Isolated causality</strong> (change one variable, observe effect)</li>
+</ul>
+<p>The meaningful claim is not “we blocked 99% of malware in the wild” but: <strong>under explicit assumptions, trust-weighted consensus plus external anchoring mitigates insider poisoning and exhibits predictable breakdown near majority thresholds.</strong></p>
+<hr>
+<h1 id="section-2--theoretical-foundations">Section 2 — Theoretical Foundations</h1>
+<p>This section teaches concepts needed to understand TrustShield without reading code. Terms used in the project are defined in simulation-specific ways where noted.</p>
+<h2 id="21-threat-intelligence">2.1 Threat Intelligence</h2>
+<p><strong>Threat intelligence</strong> is evidence-based knowledge about threats that informs decisions—tactical (IOCs), operational (campaign TTPs), strategic (adversary motivation). TrustShield operates at the <strong>tactical URL-indicator</strong> layer: each round, participants contribute labels that could populate a shared blocklist.</p>
+<p><strong>Key property:</strong> Intelligence is only valuable if <strong>timely, accurate, and trusted</strong>. A feed that is 90% accurate but 40% maliciously biased in a targeted way can be worse than no feed, because defenders automate enforcement (firewalls, proxies, EDR web filters).</p>
+<h2 id="22-malicious-url-ecosystems">2.2 Malicious URL Ecosystems</h2>
+<p>URLs are cheap to generate; adversaries rotate domains, use compromised sites, and mimic legitimate brands. Defenders use:</p>
+<ul>
+<li>Reputation lists (URLhaus, PhishTank, commercial feeds)</li>
+<li>Heuristics (length, entropy, typosquatting)</li>
+<li>Sandbox detonation</li>
+</ul>
+<p>In TrustShield, <strong>each URL is a row in <code>ground_truth.csv</code></strong> with label <code>1</code> (malicious, from URLhaus samples) or <code>0</code> (safe). The simulation does not fetch URLs; it treats labels as <strong>given ground truth</strong> for evaluation and for “external anchoring.”</p>
+<h2 id="23-attack-propagation-conceptual-mapping">2.3 Attack Propagation (Conceptual Mapping)</h2>
+<p>In real networks, malware <strong>propagates</strong> along edges. In TrustShield, <strong>harm propagates through the consensus function</strong>:</p>
+<pre class="hljs"><code><div>Malicious labels  →  Distorted votes  →  Wrong consensus  →  Wrong blacklist  →  FN/FP damage
+</div></code></pre>
+<p>This is <strong>information propagation</strong>, not packet propagation. One poisoned label affects only URLs that participant votes on that round; aggregate effect appears across rounds and voters.</p>
+<h2 id="24-anomaly-detection">2.4 Anomaly Detection</h2>
+<p><strong>Anomaly detection</strong> finds instances that deviate from “normal” behavior without requiring labeled attack examples at training time.</p>
+<p>TrustShield uses <strong>Isolation Forest (IF)</strong> on three behavioral features per participant (EMA-smoothed agreement rate, volume std, agreement trend). IF builds random trees that isolate points; anomalies require fewer splits.</p>
+<p><strong>Why unsupervised?</strong> At deployment you do not know which consortium member will turn malicious. Supervised “malicious user” classifiers need historical labels you may never have.</p>
+<p><strong>Limitation in this project:</strong> IF is fit on only <strong>20 points per round</strong> (one per participant)—statistically fragile, useful mainly as a weak signal combined with external anchoring.</p>
+<h2 id="25-adaptive-thresholding-two-meanings">2.5 Adaptive Thresholding (Two Meanings)</h2>
+<ol>
+<li><strong>Defense-side:</strong> Quarantine triggers after trust &lt; 0.2 for <strong>3 consecutive rounds</strong>—hysteresis prevents flapping. Recovery requires agreement EMA &gt; 0.8 for <strong>5 rounds</strong>. These are <strong>adaptive operational thresholds</strong> with memory.</li>
+<li><strong>Attacker-side:</strong> Adaptive participants change <strong>flip rate</strong> based on agreement with consensus (0.2 / 0.5 / 0.8). This is <strong>strategic adaptation</strong>, not statistical process control.</li>
+</ol>
+<h2 id="26-statistical-baselines">2.6 Statistical Baselines</h2>
+<p><strong>Phase 1 (baseline)</strong> establishes expected performance when all participants are honest but noisy (<code>HONEST_ACCURACY = 0.85</code>). Majority vote <strong>amplifies</strong> individual accuracy: with 12 honest voters and 30 URLs, consensus accuracy often exceeds 0.90 even when each analyst is only 85% correct—<strong>wisdom of crowds</strong>.</p>
+<p>All later phases compare against this mental model: <em>how much worse than baseline did we get, and how much did defense recover?</em></p>
+<h2 id="27-simulation-systems">2.7 Simulation Systems</h2>
+<p>A <strong>simulation</strong> replaces reality with a model governed by rules and randomness:</p>
+<table>
+<thead>
+<tr>
+<th>Real entity</th>
+<th>Simulated entity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Organization</td>
+<td><code>Participant</code></td>
+</tr>
+<tr>
+<td>Labeling cycle (hour/day)</td>
+<td><code>round</code></td>
+</tr>
+<tr>
+<td>SOC submission</td>
+<td><code>INSERT INTO submissions</code></td>
+</tr>
+<tr>
+<td>Blocklist update</td>
+<td><code>get_consensus()</code></td>
+</tr>
+<tr>
+<td>Threat feed truth</td>
+<td><code>ground_truth</code> dict</td>
+</tr>
+<tr>
+<td>IR quarantine of partner</td>
+<td><code>trust_scores[pid] = 0</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Event-driven vs time-stepped:</strong> TrustShield is <strong>time-stepped</strong> (round 1…60), not continuous-time. Each round is an atomic tick: sample URLs → all submit → optionally defend → measure.</p>
+<h2 id="28-damage-accumulation">2.8 Damage Accumulation</h2>
+<p><strong>Per-round damage</strong> is reflected in low recall (missed threats) or low precision (wrong blocks). <strong>Cumulative damage</strong> (Plot 6) sums proxies <code>(1 - recall)</code> and <code>(1 - precision)</code> across rounds—an <strong>operational harm index</strong>, not literal count of infected machines.</p>
+<p><strong>Insight for viva:</strong> High <strong>accuracy</strong> can coexist with rising <strong>cumulative FN</strong> if recall dips slightly but persistently—defenders who only watch accuracy miss stealth whitelist attacks.</p>
+<h2 id="29-mitigation-timing">2.9 Mitigation Timing</h2>
+<p><strong>Detection latency</strong> in production is time from compromise to containment. Here, <strong>mitigation timing</strong> appears as:</p>
+<ul>
+<li><strong>Cold start:</strong> rounds 1–5 trust = 1.0 (defense not applied)</li>
+<li><strong>Sleeper period:</strong> rounds 1–10 attackers mimic honest behavior</li>
+<li><strong>Time to mitigation (Plot 8):</strong> rounds from first post-attack accuracy dip below 0.95 to recovery ≥ 0.95</li>
+</ul>
+<p>Slow mitigation is not necessarily failure—if damage per round is low (adaptive attacker), the system “looks fine” in accuracy while cumulatively leaking threats.</p>
+<h2 id="210-resilience-engineering">2.10 Resilience Engineering</h2>
+<p><strong>Resilience</strong> is the ability to absorb disturbance and retain function. TrustShield measures resilience via:</p>
+<ul>
+<li><strong>Post-attack accuracy</strong> (defended vs undefended)</li>
+<li><strong>Threshold sweep</strong> (accuracy vs f malicious)</li>
+<li><strong>Graceful degradation</strong> (decline from f=7–9 before cliff at f=10)</li>
+</ul>
+<h2 id="211-network-recovery">2.11 Network Recovery</h2>
+<p>Mapped to <strong>trust recovery</strong> after quarantine: participant must show high agreement EMA, then receives low trust restored with <strong>probationary cap</strong> 0.6 for 10 rounds. This models <strong>gradual re-admission</strong> of a partner after investigation—not instant full influence.</p>
+<h2 id="212-false-positives-vs-false-negatives">2.12 False Positives vs False Negatives</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Label perspective</th>
+<th>Security impact</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>FN</strong></td>
+<td>Predict safe, actually malicious</td>
+<td>Threat enters network</td>
+</tr>
+<tr>
+<td><strong>FP</strong></td>
+<td>Predict malicious, actually safe</td>
+<td>Business disruption, alert fatigue</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Whitelist attack</strong> targets FN (flip malicious→safe). <strong>Blacklist attack</strong> targets FP (flip safe→malicious).</p>
+<p><strong>Consensus tie-break:</strong> <code>1 if v[1] &gt;= v[0]</code> — ties go to <strong>malicious</strong>, a conservative security posture for ties only.</p>
+<h2 id="213-detection-latency">2.13 Detection Latency</h2>
+<p>Latency = rounds until trust drops and weights shrink. Influenced by EMA α=0.2 (slow smoothing), 3-round quarantine trigger, and cumulative external score (needs history). <strong>Tradeoff:</strong> fast detection vs false quarantine of noisy honest analysts.</p>
+<h2 id="214-cascading-failures">2.14 Cascading Failures</h2>
+<p>If many participants are malicious, <strong>consensus itself becomes the attack surface</strong>—bad labels look “normal” to peer-based IF. This is <strong>correlated failure</strong> / <strong>Byzantine majority</strong>. External anchoring is the architectural response: compare to URLhaus-like truth, not only to peers.</p>
+<h2 id="215-cybersecurity-telemetry">2.15 Cybersecurity Telemetry</h2>
+<p>In production, telemetry = logs, EDR events, DNS queries. Here, <strong>telemetry</strong> = per-round submissions and trust scores stored in SQLite—simplified audit trail for plots and dashboard.</p>
+<h2 id="216-event-driven-systems-contrast">2.16 Event-Driven Systems (Contrast)</h2>
+<p>Many SOCs are event-driven (alert fires → investigate). TrustShield is <strong>batch per round</strong>: all participants finish, then defense runs. Simpler to implement; hides async realities (late submissions, out-of-order updates).</p>
+<h2 id="217-evaluation-metrics">2.17 Evaluation Metrics</h2>
+<p>For binary malicious/safe consensus vs ground truth:</p>
+<ul>
+<li><strong>Accuracy</strong> = (TP+TN) / total — misleading when classes or attack types skew errors</li>
+<li><strong>Precision</strong> = TP / (TP+FP) — “when we say malicious, how often right?”</li>
+<li><strong>Recall</strong> = TP / (TP+FN) — “what fraction of real malware caught?”</li>
+<li><strong>F1</strong> = harmonic mean of precision and recall</li>
+</ul>
+<p><strong>Viva rule:</strong> Always pair accuracy with precision/recall when discussing poisoning type.</p>
+<h2 id="218-why-balanced-datasets-matter">2.18 Why Balanced Datasets Matter</h2>
+<p><code>ground_truth.csv</code> mixes ~250 malicious and ~250 safe URLs so accuracy is not trivially high by always guessing “safe.” Imbalanced real-world prevalence (mostly benign URLs) would change metric interpretation—production systems often optimize precision@k or recall@fixed-FPR.</p>
+<h2 id="219-why-dynamic-feeds-matter">2.19 Why Dynamic Feeds Matter</h2>
+<p>Real feeds update continuously; stale IOCs harm FP rates. Simulation uses <strong>resampling 30 URLs per round</strong> from a static pool—standing in for “new batch of indicators each cycle” without modeling feed TTL.</p>
+<h2 id="220-why-reproducibility-matters">2.20 Why Reproducibility Matters</h2>
+<p>Science and grading require <code>SEED=42</code>, frozen CSV, and <code>init_db()</code> wiping prior runs. Without this, comparing defended vs undefended runs is meaningless.</p>
+<hr>
+<h1 id="section-3--system-architecture">Section 3 — System Architecture</h1>
+<h2 id="31-architectural-overview">3.1 Architectural Overview</h2>
+<pre class="hljs"><code><div>┌──────────────────────────────────────────────────────────────────────────────┐
+│                           PRESENTATION LAYER                                  │
+│  templates/index.html  +  static/js/dashboard.js  +  static/css/dashboard.css │
+│  Chart.js charts · sliders · inference text · reference PNG gallery           │
+└───────────────────────────────────┬──────────────────────────────────────────┘
+                                    │ HTTP (JSON)
+┌───────────────────────────────────▼──────────────────────────────────────────┐
+│                           APPLICATION LAYER (Flask)                           │
+│  app.py — routes: /api/run, /api/results, /api/trust, /api/threshold, ...    │
+│  subprocess → sandbox_run.py (fast path)                                      │
+└───────────────────────────────────┬──────────────────────────────────────────┘
+                                    │
+┌───────────────────────────────────▼──────────────────────────────────────────┐
+│                           EXPERIMENT ORCHESTRATION                            │
+│  main.py (full study)          sandbox_run.py (dashboard subset)              │
+└───────────────────────────────────┬──────────────────────────────────────────┘
+                                    │
+        ┌───────────────────────────┼───────────────────────────┐
+        ▼                           ▼                           ▼
+┌───────────────┐         ┌─────────────────┐         ┌─────────────────┐
+│ participant.py│         │ simulation.py   │         │ defence.py      │
+│ Agents        │         │ Rounds, vote,   │         │ Trust, IF,      │
+│               │         │ metrics         │         │ quarantine      │
+└───────┬───────┘         └────────┬────────┘         └────────┬────────┘
+        │                          │                             │
+        └──────────────────────────┼─────────────────────────────┘
+                                   ▼
+                        ┌─────────────────────┐
+                        │ database.py         │
+                        │ SQLite              │
+                        └──────────┬──────────┘
+                                   │
+                        ┌──────────▼──────────┐
+                        │ evaluate.py         │
+                        │ matplotlib → PNG    │
+                        └─────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                           DATA INGESTION (offline)                            │
+│  download_data.py → URLhaus + safe list → data/ground_truth.csv              │
+└──────────────────────────────────────────────────────────────────────────────┘
+</div></code></pre>
+<h2 id="32-design-philosophy">3.2 Design Philosophy</h2>
+<ol>
+<li><strong>Separation of concerns</strong> — Agents do not know defense; defense reads DB after submissions.</li>
+<li><strong>Oracle for evaluation, anchoring for defense</strong> — Same ground truth serves two roles (acknowledged limitation).</li>
+<li><strong>Phased experiments</strong> — Each phase appends to DB with distinct <code>condition</code> labels and round offsets.</li>
+<li><strong>Demonstrability</strong> — Flask sandbox for interactive exploration; matplotlib for publication plots.</li>
+</ol>
+<h2 id="33-data-flow-one-defended-round">3.3 Data Flow (One Defended Round)</h2>
+<pre class="hljs"><code><div>ground_truth.csv
+       │
+       ▼
+run_round() ──► submissions table (600 rows: 20 × 30)
+       │
+       ▼
+DefenseEngine.update()
+       ├─► raw consensus (unweighted, internal)
+       ├─► EMA features
+       ├─► external cumulative accuracy
+       ├─► Isolation Forest scores
+       ├─► combine + quarantine
+       └─► trust_scores table
+       │
+       ▼
+measure_accuracy(trust_scores) ──► weighted consensus vs ground_truth
+       │
+       ▼
+accuracy_log table
+       │
+       ▼
+evaluate.py / dashboard.js ──► plots &amp; inferences
+</div></code></pre>
+<h2 id="34-execution-flow-full-study">3.4 Execution Flow (Full Study)</h2>
+<ol>
+<li><code>init_db()</code> — delete old DB, create schema</li>
+<li><code>load_ground_truth()</code> — in-memory dict</li>
+<li>Phases 1–5 — nested loops: create participants → 60 rounds → log metrics</li>
+<li><code>generate_all_plots()</code> — read DB, write <code>results/*.png</code></li>
+</ol>
+<h2 id="35-module-interactions-and-tradeoffs">3.5 Module Interactions and Tradeoffs</h2>
+<table>
+<thead>
+<tr>
+<th>Choice</th>
+<th>Benefit</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SQLite</td>
+<td>Simple, file-based, easy plots</td>
+<td>No concurrent writers, not cloud-scale</td>
+</tr>
+<tr>
+<td>Subprocess sandbox</td>
+<td>Isolates long run from Flask</td>
+<td>Overhead, timeout limits</td>
+</tr>
+<tr>
+<td>Round offsets in one DB</td>
+<td>Single query for all conditions</td>
+<td>Large DB, easy to confuse round numbers</td>
+</tr>
+<tr>
+<td>Weighted consensus only at measure time</td>
+<td>Clear causal order</td>
+<td>Submissions not retroactively reweighted in DB</td>
+</tr>
+<tr>
+<td>IF refit every round</td>
+<td>Adapts to drift</td>
+<td>High variance on n=20</td>
+</tr>
+</tbody>
+</table>
+<h2 id="36-why-each-component-exists">3.6 Why Each Component Exists</h2>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Why it exists</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>download_data.py</code></td>
+<td>Real malicious URLs lend credibility; frozen CSV ensures fair experiments</td>
+</tr>
+<tr>
+<td><code>participant.py</code></td>
+<td>Encapsulates threat actor and honest noise models</td>
+</tr>
+<tr>
+<td><code>simulation.py</code></td>
+<td>Single place for voting rules and metrics—experiment-agnostic</td>
+</tr>
+<tr>
+<td><code>defence.py</code></td>
+<td>Isolates trust logic from orchestration</td>
+</tr>
+<tr>
+<td><code>database.py</code></td>
+<td>Persistence for analysis and dashboard</td>
+</tr>
+<tr>
+<td><code>main.py</code></td>
+<td>Reproducible full study with checkpoints</td>
+</tr>
+<tr>
+<td><code>sandbox_run.py</code></td>
+<td>UX: 90s vs 8+ min</td>
+</tr>
+<tr>
+<td><code>evaluate.py</code></td>
+<td>Publication figures without re-simulation</td>
+</tr>
+<tr>
+<td><code>app.py</code></td>
+<td>Communication tool for viva/demo</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h1 id="section-4--complete-codebase-walkthrough">Section 4 — Complete Codebase Walkthrough</h1>
+<h2 id="41-download_datapy">4.1 <code>download_data.py</code></h2>
+<p><strong>Purpose:</strong> One-time construction of <code>data/ground_truth.csv</code>.</p>
+<p><strong>Logic:</strong></p>
+<ol>
+<li>HTTP GET URLhaus text feed.</li>
+<li>Parse non-comment lines as malicious URLs; sample 500 (seed 42).</li>
+<li>Take first 250 malicious + ~50 real safe domains + synthetic safe URLs to balance classes.</li>
+<li>Deduplicate, write CSV.</li>
+</ol>
+<p><strong>Assumptions:</strong> Network available once; feed format stable. <strong>Limitation:</strong> Synthetic safe URLs are not probed live.</p>
+<hr>
+<h2 id="42-modulesparticipantpy">4.2 <code>modules/participant.py</code></h2>
+<h3 id="class-participant">Class <code>Participant</code></h3>
+<p><code>**label_indicator(url, true_label, current_round)</code>**</p>
+<pre class="hljs"><code><div>IF malicious AND round &gt; attack_start_round:
+    IF should_flip(true_label) AND random() &lt; flip_rate:
+        return opposite label
+    ELSE:
+        return true_label
+ELSE:
+    IF random() &lt; honest_accuracy:
+        return true_label
+    ELSE:
+        return wrong label
+</div></code></pre>
+<p><strong>Cybersecurity significance:</strong> Attackers need <code>true_label</code> only to choose <em>which</em> URLs to flip (whitelist/blacklist)—a strong adversary model. Honest noise models imperfect human/tooling.</p>
+<p><code>**_should_flip(true_label)</code>**</p>
+<ul>
+<li><code>whitelist</code> → flip only if <code>true_label == 1</code></li>
+<li><code>blacklist</code> → flip only if <code>true_label == 0</code></li>
+</ul>
+<p><code>**update_agreement_rate(consensus_labels)**</code> — adaptive only; uses <strong>unweighted</strong> consensus from simulation (may mismatch defended weighted consensus).</p>
+<p><code>**create_participants</code>** — IDs <code>0..n-1</code>; malicious = highest IDs. Convention used in plots (PID ≥ 12 malicious when N_MALICIOUS=8).</p>
+<hr>
+<h2 id="43-modulessimulationpy">4.3 <code>modules/simulation.py</code></h2>
+<p><code>**run_round**</code></p>
+<ol>
+<li><code>random.sample</code> 30 URLs.</li>
+<li>Nested loop: each participant labels each URL.</li>
+<li><code>executemany</code> INSERT submissions.</li>
+<li>If adaptive: <code>get_consensus</code> without trust → update agreement.</li>
+</ol>
+<p><code>**get_consensus**</code></p>
+<ul>
+<li>Accumulates weighted votes per URL per label.</li>
+<li>Decision: malicious if weight for label 1 ≥ weight for label 0.</li>
+</ul>
+<p><code>**measure_accuracy**</code></p>
+<ul>
+<li>Builds confusion matrix on URLs present in consensus.</li>
+<li>Returns rounded metrics dict.</li>
+</ul>
+<p><strong>Hidden assumption:</strong> All participants submit exactly 30 labels every round—no dropouts.</p>
+<hr>
+<h2 id="44-modulesdefencepy">4.4 <code>modules/defence.py</code></h2>
+<h3 id="hyperparameters-design-intent">Hyperparameters (design intent)</h3>
+<table>
+<thead>
+<tr>
+<th>Constant</th>
+<th>Value</th>
+<th>Rationale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>EMA_ALPHA</code></td>
+<td>0.2</td>
+<td>Smooth noise; 5-round half-life-ish memory</td>
+</tr>
+<tr>
+<td><code>IF_CONTAMINATION</code></td>
+<td>0.25</td>
+<td>Matches 5/20 attacker fraction order-of-magnitude</td>
+</tr>
+<tr>
+<td><code>IF_WEIGHT</code> / <code>EXT_WEIGHT</code></td>
+<td>0.3 / 0.7</td>
+<td>Empirical: external cumulative accuracy more separable at 85% honest accuracy</td>
+</tr>
+<tr>
+<td><code>QUARANTINE_THRESHOLD</code></td>
+<td>0.2</td>
+<td>Below this, participant is almost always harmful to consensus</td>
+</tr>
+<tr>
+<td><code>QUARANTINE_TRIGGER_ROUNDS</code></td>
+<td>3</td>
+<td>Avoid single-round noise quarantine</td>
+</tr>
+<tr>
+<td><code>RECOVERY_THRESHOLD</code></td>
+<td>0.8</td>
+<td>High bar to re-admit</td>
+</tr>
+<tr>
+<td><code>PROBATIONARY_CAP</code></td>
+<td>0.6</td>
+<td>Limits influence after recovery</td>
+</tr>
+</tbody>
+</table>
+<h3 id="defenseengineupdatesim_round-db_round-ground_truth"><code>DefenseEngine.update(sim_round, db_round, ground_truth)</code></h3>
+<p><strong>Cold start (<code>sim_round &lt;= 5</code>):</strong> return all 1.0 — IF needs history; avoids early false positives.</p>
+<p><strong>Step 2 — raw consensus:</strong> Deliberately <strong>unweighted</strong> when computing agreement features to avoid circularity (trust defining features that define trust).</p>
+<p><strong>External scores:</strong> Cumulative correct/total vs <code>ground_truth</code> over all rounds seen. Malicious flippers cannot erase history without prolonged honest behavior.</p>
+<p><strong>Isolation Forest:</strong> <code>fit</code> on matrix shape <code>(20, 3)</code>; <code>score_samples</code> min-max normalized to [0,1].</p>
+<p><strong>Quarantine FSM:</strong> See Section 5.</p>
+<p><strong>Known issue:</strong> Duplicate unreachable code block after first <code>return trust_scores</code> (lines ~136–140)—dead code, no runtime effect.</p>
+<hr>
+<h2 id="45-modulesdatabasepy">4.5 <code>modules/database.py</code></h2>
+<p>Tables:</p>
+<ul>
+<li><code>submissions(round_num, participant_id, url, label, is_malicious)</code></li>
+<li><code>accuracy_log(round_num, condition, accuracy, precision, recall, f1)</code></li>
+<li><code>trust_scores(round_num, participant_id, if_score, ext_score, final_score)</code></li>
+</ul>
+<p><code>init_db()</code> <strong>deletes</strong> existing DB—every full run starts clean.</p>
+<hr>
+<h2 id="46-mainpy">4.6 <code>main.py</code></h2>
+<p><strong>Phases:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Function</th>
+<th>Condition string(s)</th>
+<th>Round offset (default)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>run_phase1_baseline</code></td>
+<td><code>baseline</code></td>
+<td>0</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>run_phase2_attack</code></td>
+<td><code>attack_whitelist</code>, <code>attack_blacklist</code></td>
+<td>60, 120</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>run_phase3_defended</code></td>
+<td><code>defended_</code>*</td>
+<td>180, 240</td>
+</tr>
+<tr>
+<td>4a</td>
+<td><code>run_phase4_adaptive</code></td>
+<td><code>adaptive_*</code></td>
+<td>300+</td>
+</tr>
+<tr>
+<td>4b</td>
+<td><code>run_phase4b_adaptive_defended</code></td>
+<td><code>adaptive_defended_*</code></td>
+<td>420+</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>run_phase5_threshold_sweep</code></td>
+<td><code>threshold_{n}_malicious</code></td>
+<td>540 + n×60</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>generate_all_plots</code></td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Checkpoints:</strong> Phase 1 avg accuracy ≥ 0.90; Phase 2 drop ≥ 0.03; Phase 3 defended drop &lt; undefended (partially hardcoded comparison values for whitelist/blacklist).</p>
+<hr>
+<h2 id="47-sandbox_runpy">4.7 <code>sandbox_run.py</code></h2>
+<p>Runs phases 1–3 subset only (baseline + 2 attacks + 2 defended). No adaptive, no threshold sweep, no plots. Used by Flask <code>POST /api/run</code>.</p>
+<hr>
+<h2 id="48-modulesevaluatepy">4.8 <code>modules/evaluate.py</code></h2>
+<p>Eight plots (see Section 5.6). Dark matplotlib theme. <code>plot7</code> hardcodes rounds 181–240 and N_MALICIOUS=8.</p>
+<p><strong>Plot 8 TTM algorithm:</strong> After attack start, find first round accuracy &lt; 0.95; count rounds until ≥ 0.95 again; if never dips, TTM=0.</p>
+<hr>
+<h2 id="49-apppy--dashboard">4.9 <code>app.py</code> + Dashboard</h2>
+<p><code>**/api/run</code><img class="emoji" alt="kissing" src="data:image/png;base64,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" />* Writes <code>run_config.json</code>, subprocess <code>sandbox_run.py</code>, 360s timeout.</p>
+<p><code>**/api/sandbox-threshold</code><img class="emoji" alt="kissing" src="data:image/png;base64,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" />* Mostly <strong>reference curve</strong> from full study; patches one point from current sandbox <code>defended_blacklist</code> avg—<strong>not</strong> a full re-sweep.</p>
+<p><strong>Dashboard inferences (<code>dashboard.js</code>):</strong> Rule-based prose from metrics—teaching layer, not ML.</p>
+<hr>
+<h1 id="section-5--understanding-the-simulation">Section 5 — Understanding the Simulation</h1>
+<h2 id="51-what-happens-each-round-mental-model">5.1 What Happens Each Round (Mental Model)</h2>
+<p>Think of a <strong>clock tick</strong> in a war game:</p>
+<ol>
+<li><strong>Nature</strong> draws 30 URLs from the universe of known URLs.</li>
+<li><strong>Players</strong> (20 orgs) simultaneously submit labels.</li>
+<li><strong>Aggregator</strong> computes consensus (unweighted during play for adaptive feedback; weighted when defense measures).</li>
+<li><strong>Referee</strong> (oracle) scores consensus vs ground truth → metrics.</li>
+<li><strong>Security team</strong> (defense) updates trust for next measurement.</li>
+</ol>
+<p>There are no packets, no infections—only <strong>labels moving through a database</strong>.</p>
+<h2 id="52-entity-reference">5.2 Entity Reference</h2>
+<table>
+<thead>
+<tr>
+<th>Entity</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Participant</td>
+<td>Organization / feed provider</td>
+</tr>
+<tr>
+<td>Round</td>
+<td>Synchronization epoch (e.g., daily feed merge)</td>
+</tr>
+<tr>
+<td>URL</td>
+<td>Atomic indicator</td>
+</tr>
+<tr>
+<td>Label 1</td>
+<td>Malicious (block)</td>
+</tr>
+<tr>
+<td>Label 0</td>
+<td>Safe (allow)</td>
+</tr>
+<tr>
+<td>Trust score</td>
+<td>Weight in consensus (0 = quenched)</td>
+</tr>
+<tr>
+<td>Condition</td>
+<td>Experiment tag in logs</td>
+</tr>
+</tbody>
+</table>
+<h2 id="53-what-damage-means">5.3 What “Damage” Means</h2>
+<ul>
+<li><strong>Immediate:</strong> Low recall or precision <strong>that round</strong> on sampled URLs.</li>
+<li><strong>Cumulative:</strong> Sum of <code>(1-recall)</code> or <code>(1-precision)</code> — <strong>missed-threat and false-block burden</strong> over time.</li>
+<li><strong>Not modeled:</strong> Dollar cost, dwell time, infected host count.</li>
+</ul>
+<h2 id="54-what-recovery-means">5.4 What “Recovery” Means</h2>
+<ul>
+<li><strong>Accuracy recovery:</strong> Post-attack accuracy approaches baseline (Plot 3).</li>
+<li><strong>Trust recovery:</strong> Quarantined participant exits penalty box (Plot 7)—distinct from accuracy!</li>
+<li><strong>Mitigation:</strong> Defense reduces gap between undefended and defended curves—not necessarily return to 1.0.</li>
+</ul>
+<h2 id="55-what-alerts-and-events-map-to">5.5 What “Alerts” and “Events” Map To</h2>
+<p>The project does not emit SOC alerts. Map conceptually:</p>
+<table>
+<thead>
+<tr>
+<th>Simulation signal</th>
+<th>SOC analogue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Trust drop</td>
+<td>“Feed provider confidence degraded”</td>
+</tr>
+<tr>
+<td>Quarantine</td>
+<td>“Revoke API key / stop ingesting feed”</td>
+</tr>
+<tr>
+<td>Accuracy dip</td>
+<td>“Blocklist quality SLA breached”</td>
+</tr>
+<tr>
+<td>Phase 2 vs 3</td>
+<td>“Before/after deploying trust engine”</td>
+</tr>
+</tbody>
+</table>
+<h2 id="56-how-to-read-each-visualization">5.6 How to Read Each Visualization</h2>
+<h3 id="plot-1--baseline">Plot 1 — Baseline</h3>
+<ul>
+<li><strong>Good:</strong> Flat high accuracy (~0.95+), validates crowd amplification.</li>
+<li><strong>Bad:</strong> Below 0.90 — check honest_accuracy, sample size, or consensus bug.</li>
+</ul>
+<h3 id="plot-2--attack-comparison">Plot 2 — Attack comparison</h3>
+<ul>
+<li><strong>Left (whitelist):</strong> Watch <strong>recall</strong> drop after vertical line (round 10).</li>
+<li><strong>Right (blacklist):</strong> Watch <strong>precision</strong> drop.</li>
+<li><strong>Teaching point:</strong> Accuracy may barely move—always read the right metric.</li>
+</ul>
+<h3 id="plot-3--defense-recovery">Plot 3 — Defense recovery</h3>
+<ul>
+<li><strong>Good:</strong> Defended line above undefended after round 10; shaded “improvement” region.</li>
+<li><strong>Bad:</strong> Lines on top of each other — defense ineffective for that attack type.</li>
+</ul>
+<h3 id="plot-4--threshold-curve">Plot 4 — Threshold curve</h3>
+<ul>
+<li>X = malicious count f; Y = avg defended accuracy (rounds 11–60).</li>
+<li><strong>Classical limit</strong> at f=10 (n=20): need honest majority for uninformed majority vote.</li>
+<li><strong>Empirical breakdown:</strong> First f where accuracy &lt; 0.90.</li>
+<li><strong>Good:</strong> Curve stays high until f≈10, gradual decline 7–9.</li>
+</ul>
+<h3 id="plot-5--static-vs-adaptive">Plot 5 — Static vs adaptive</h3>
+<ul>
+<li>Adaptive often <strong>higher</strong> accuracy (less damage) — evasion working.</li>
+<li><strong>Viva:</strong> “Less damage” ≠ “less dangerous”—persistence and stealth matter.</li>
+</ul>
+<h3 id="plot-6--cumulative-damage">Plot 6 — Cumulative damage</h3>
+<ul>
+<li>Rising curves = operational harm accumulating.</li>
+<li><strong>Good:</strong> Defended curves sublinear vs undefended.</li>
+</ul>
+<h3 id="plot-7--trust-evolution">Plot 7 — Trust evolution</h3>
+<ul>
+<li>Honest PIDs (0–11) should stay high; malicious (12–19) drop after round 10.</li>
+<li><strong>Narrow gap</strong> (~0.82 vs ~0.62) still sufficient when weighted over 12 vs 8 voters.</li>
+</ul>
+<h3 id="plot-8--time-to-mitigation">Plot 8 — Time to mitigation</h3>
+<ul>
+<li>Bars = rounds to recover accuracy to 0.95 after dip.</li>
+<li><strong>“No drop”</strong> = defense prevented visible dip (TTM=0).</li>
+</ul>
+<h3 id="dashboard-sandbox-charts">Dashboard sandbox charts</h3>
+<ul>
+<li>Same interpretations on live data.</li>
+<li>Threshold chart may show <strong>reference</strong> points—verify if full Phase 5 was run.</li>
+</ul>
+<h2 id="57-good-vs-bad-outcomes-checklist">5.7 Good vs Bad Outcomes (Checklist)</h2>
+<table>
+<thead>
+<tr>
+<th>Outcome</th>
+<th>Good sign</th>
+<th>Bad sign</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Baseline</td>
+<td>≥ 0.90 mean accuracy</td>
+<td>&lt; 0.85</td>
+</tr>
+<tr>
+<td>Attack</td>
+<td>Visible recall/precision harm</td>
+<td>Drop &lt; 0.03</td>
+</tr>
+<tr>
+<td>Defense</td>
+<td>Defended drop &lt; undefended drop</td>
+<td>No separation</td>
+</tr>
+<tr>
+<td>Adaptive</td>
+<td>Measurable but lower damage than static</td>
+<td>Zero damage (attacker broken)</td>
+</tr>
+<tr>
+<td>Threshold</td>
+<td>Breakdown at f≈10</td>
+<td>Breakdown at f&lt;5</td>
+</tr>
+<tr>
+<td>Cumulative</td>
+<td>Defense saves &gt;30% harm index</td>
+<td>Parallel curves</td>
+</tr>
+</tbody>
+</table>
+<h2 id="58-how-to-think-dynamically-three-lenses">5.8 How to Think Dynamically (Three Lenses)</h2>
+<ol>
+<li><strong>Voting lens</strong> — Weighted majority; ask “how many effective honest votes remain?”</li>
+<li><strong>Reputation lens</strong> — Cumulative external score punishes sustained lying.</li>
+<li><strong>Adversary lens</strong> — Adaptive attacker optimizes visibility vs impact.</li>
+</ol>
+<p>Ask each round: <strong>Who has influence? Who is lying? What metric is attacked?</strong></p>
+<h2 id="59-relation-to-real-cyber-defence">5.9 Relation to Real Cyber Defence</h2>
+<table>
+<thead>
+<tr>
+<th>Real system</th>
+<th>TrustShield</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TIP (MISP, OpenCTI)</td>
+<td>Consortium + DB</td>
+</tr>
+<tr>
+<td>Feed scoring</td>
+<td>Trust weights</td>
+</tr>
+<tr>
+<td>ISAC revocation</td>
+<td>Quarantine</td>
+</tr>
+<tr>
+<td>Ground-truth feed (URLhaus)</td>
+<td>External anchoring</td>
+</tr>
+<tr>
+<td>Red-team exercise</td>
+<td>Phase 2 attacks</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h1 id="section-6--experimental-analysis">Section 6 — Experimental Analysis</h1>
+<h2 id="61-experiments-performed">6.1 Experiments Performed</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Independent variable</th>
+<th>Dependent variables</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E1</td>
+<td>None (all honest)</td>
+<td>Baseline accuracy</td>
+</tr>
+<tr>
+<td>E2</td>
+<td>Attack type (WL/BL)</td>
+<td>Accuracy, precision, recall</td>
+</tr>
+<tr>
+<td>E3</td>
+<td>Defense on/off</td>
+<td>Same, plus trust scores</td>
+</tr>
+<tr>
+<td>E4</td>
+<td>Adaptive vs static</td>
+<td>Drop magnitude, flip rate</td>
+</tr>
+<tr>
+<td>E5</td>
+<td>f malicious 0–10</td>
+<td>Post-attack defended accuracy</td>
+</tr>
+</tbody>
+</table>
+<h2 id="62-hypotheses-explicit">6.2 Hypotheses (Explicit)</h2>
+<p><strong>H1:</strong> Honest consortium achieves ≥ 0.90 consensus accuracy.<br>
+<strong>H2:</strong> Post-round-10 poisoning reduces accuracy (or targeted metrics) by ≥ 0.03.<br>
+<strong>H3:</strong> Trust-weighted consensus reduces attack damage vs unweighted.<br>
+<strong>H4:</strong> Adaptive attackers cause less per-round damage but maintain low external accuracy.<br>
+<strong>H5:</strong> Defended accuracy stays ≥ 0.90 until f approaches n/2.</p>
+<h2 id="63-metrics-that-matter-most">6.3 Metrics That Matter Most</h2>
+<ol>
+<li><strong>Recall</strong> — for whitelist / missed threats</li>
+<li><strong>Precision</strong> — for blacklist / disruption</li>
+<li><strong>Post-attack avg accuracy (rounds 11–60)</strong> — for threshold study</li>
+<li><strong>Cumulative FN/FP proxies</strong> — for operational narrative</li>
+<li><strong>Trust separation</strong> — for mechanism validation</li>
+</ol>
+<p>Accuracy alone is <strong>insufficient</strong>.</p>
+<h2 id="64-interpreting-reference-results-typical-full-run">6.4 Interpreting Reference Results (Typical Full Run)</h2>
+<p>Illustrative findings from project documentation (your run may vary slightly):</p>
+<ul>
+<li>Baseline ~0.95+ accuracy</li>
+<li>Whitelist attack: recall drops; precision may stay ~1.0</li>
+<li>Blacklist attack: precision drops; recall may stay ~1.0</li>
+<li>Defended recovery: partial restoration; blacklist often shows larger gap</li>
+<li>Threshold breakdown near <strong>f=10</strong></li>
+<li>Adaptive drop ~0.014 vs static ~0.043 (evasion–damage tradeoff)</li>
+</ul>
+<h2 id="65-conclusions-you-can-defend-in-a-viva">6.5 Conclusions You Can Defend in a Viva</h2>
+<ol>
+<li><strong>Attack type determines the failure mode</strong> — monitor both precision and recall.</li>
+<li><strong>External anchoring dominates</strong> behavioral IF at 85% honest accuracy.</li>
+<li><strong>Majority matters</strong> — no algorithm beats f ≥ n/2 without external truth or strong identity.</li>
+<li><strong>Adaptive adversaries are stealthier, not necessarily more destructive per round.</strong></li>
+<li><strong>Cumulative metrics expose harm</strong> hidden by stable accuracy.</li>
+</ol>
+<h2 id="66-tradeoffs-demonstrated">6.6 Tradeoffs Demonstrated</h2>
+<table>
+<thead>
+<tr>
+<th>Tradeoff</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Evasion vs damage</td>
+<td>Phase 4 static vs adaptive</td>
+</tr>
+<tr>
+<td>Speed vs stability</td>
+<td>EMA + 3-round quarantine</td>
+</tr>
+<tr>
+<td>Peer vs external trust</td>
+<td>30/70 weighting</td>
+</tr>
+<tr>
+<td>Demo speed vs scientific completeness</td>
+<td>sandbox vs main.py</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h1 id="section-7--critical-review">Section 7 — Critical Review</h1>
+<h2 id="71-architectural-strengths">7.1 Architectural Strengths</h2>
+<ul>
+<li>Clear module boundaries and phased reproducibility</li>
+<li>Explicit attack models aligned with security teaching</li>
+<li>Dual-metric evaluation culture (precision/recall)</li>
+<li>Persistence enables offline plotting and dashboard</li>
+<li>Communicates Byzantine intuition without implementing full BFT protocol</li>
+</ul>
+<h2 id="72-weaknesses-and-unrealistic-assumptions">7.2 Weaknesses and Unrealistic Assumptions</h2>
+<table>
+<thead>
+<tr>
+<th>Assumption</th>
+<th>Reality gap</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Oracle ground truth for anchoring</td>
+<td>Production lacks labels for all URLs</td>
+</tr>
+<tr>
+<td>Static URL pool</td>
+<td>Real feeds are streaming, TTL-based</td>
+</tr>
+<tr>
+<td>Synchronous rounds</td>
+<td>Feeds are async, global merge is hard</td>
+</tr>
+<tr>
+<td>No authentication</td>
+<td>No cryptographic feed signing modeled</td>
+</tr>
+<tr>
+<td>Perfect attacker knowledge of true labels</td>
+<td>May be optimistic for targeted flips</td>
+</tr>
+<tr>
+<td>20 participants</td>
+<td>Real ISACs vary in size</td>
+</tr>
+<tr>
+<td>IF on 20 points</td>
+<td>Statistically weak</td>
+</tr>
+<tr>
+<td>Submissions not reweighted retroactively</td>
+<td>Production might reject entire feed batch</td>
+</tr>
+</tbody>
+</table>
+<h2 id="73-scalability-concerns">7.3 Scalability Concerns</h2>
+<ul>
+<li>SQLite single-writer; full experiment O(phases × rounds × participants × urls)</li>
+<li>Phase 5 runs 11 × 60 defended rounds—expensive</li>
+<li>Flask subprocess blocking—no job queue</li>
+</ul>
+<h2 id="74-security-of-the-platform-itself">7.4 Security of the Platform Itself</h2>
+<p>The dashboard runs <code>subprocess</code> on user JSON—acceptable for local demo; <strong>never expose <code>/api/run</code> on the public internet</strong> without sandboxing.</p>
+<h2 id="75-statistical-validity">7.5 Statistical Validity</h2>
+<ul>
+<li>Only 30 URLs/round → high variance; no confidence intervals computed</li>
+<li>Single seed (42) — should run multiple seeds for papers</li>
+<li>Multiple comparisons across phases without correction — fine for class project, weak for publication</li>
+</ul>
+<h2 id="76-experimental-rigor-gaps">7.6 Experimental Rigor Gaps</h2>
+<ul>
+<li>Phase 3 compares to hardcoded undefended drops in some branches</li>
+<li>Sandbox threshold curve mostly reference data</li>
+<li>No ablation study automated (IF-only, EXT-only, quarantine-off)</li>
+</ul>
+<h2 id="77-suggested-improvements">7.7 Suggested Improvements</h2>
+<h3 id="algorithms">Algorithms</h3>
+<ul>
+<li><strong>Robust aggregators:</strong> trimmed mean, Krum, coordinate-wise median on label streams</li>
+<li><strong>Bayesian trust</strong> with Beta priors per participant</li>
+<li><strong>Change-point detection</strong> on submission streams (CUSUM)</li>
+<li><strong>Separate IF</strong> trained only on pre-attack rounds</li>
+</ul>
+<h3 id="architecture">Architecture</h3>
+<ul>
+<li>Config-driven phase runner (YAML experiment manifest)</li>
+<li>Multi-seed batch runner + CI</li>
+<li>True async round pipeline</li>
+<li>Replace oracle anchoring with <strong>noisy external feed</strong> (subset labeled by URLhaus only)</li>
+</ul>
+<h3 id="research-extensions">Research extensions</h3>
+<ul>
+<li>Partial participation (missing voters)</li>
+<li>Colluding adaptive coalition</li>
+<li>Cost model ($ per FN/FP)</li>
+<li>Federated URL <strong>feature</strong> classifier + consortium labels</li>
+</ul>
+<h3 id="production-path">Production path</h3>
+<ul>
+<li>Signed feed submissions (JWT per org)</li>
+<li>Immutable audit log</li>
+<li>Human-in-the-loop appeal before quarantine</li>
+<li>Integration with MISP/OpenCTI APIs</li>
+</ul>
+<hr>
+<h1 id="appendices">Appendices</h1>
+<h2 id="appendix-a--default-configuration-reference">Appendix A — Default Configuration Reference</h2>
+<pre class="hljs"><code><div>N_TOTAL=20, N_MALICIOUS=8, HONEST_ACCURACY=0.85, FLIP_RATE=0.80
+ATTACK_START_ROUND=10 → attack active rounds 11–60
+N_ROUNDS=60, URLS_PER_ROUND=30, SEED=42
+</div></code></pre>
+<h2 id="appendix-b--database-round-map-full-mainpy">Appendix B — Database Round Map (Full <code>main.py</code>)</h2>
+<table>
+<thead>
+<tr>
+<th>DB rounds</th>
+<th>Phase</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1–60</td>
+<td>Baseline</td>
+</tr>
+<tr>
+<td>61–120</td>
+<td>Attack whitelist</td>
+</tr>
+<tr>
+<td>121–180</td>
+<td>Attack blacklist</td>
+</tr>
+<tr>
+<td>181–240</td>
+<td>Defended whitelist</td>
+</tr>
+<tr>
+<td>241–300</td>
+<td>Defended blacklist</td>
+</tr>
+<tr>
+<td>301+</td>
+<td>Adaptive phases</td>
+</tr>
+<tr>
+<td>541+</td>
+<td>Threshold sweep blocks</td>
+</tr>
+</tbody>
+</table>
+<h2 id="appendix-c--viva-question-bank-sample">Appendix C — Viva Question Bank (Sample)</h2>
+<ol>
+<li>Why is this a simulation and not a URL classifier?</li>
+<li>Explain whitelist vs blacklist poisoning with FN/FP.</li>
+<li>Why use Isolation Forest if external anchoring dominates?</li>
+<li>What happens at f=10 malicious? Why?</li>
+<li>Why delayed attack at round 10?</li>
+<li>What does cumulative damage measure that accuracy hides?</li>
+<li>How would you deploy this without oracle ground truth?</li>
+<li>What is the evasion–damage tradeoff for adaptive attackers?</li>
+<li>Why is raw consensus used inside defense feature computation?</li>
+<li>Critique the 30/70 trust weighting—how would you validate it?</li>
+</ol>
+<h2 id="appendix-d--glossary">Appendix D — Glossary</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Consensus</td>
+<td>Per-URL weighted or unweighted vote outcome</td>
+</tr>
+<tr>
+<td>External anchoring</td>
+<td>Trust from cumulative agreement with ground truth</td>
+</tr>
+<tr>
+<td>Flip rate</td>
+<td>Probability malicious participant inverts targeted label</td>
+</tr>
+<tr>
+<td>Phase / condition</td>
+<td>Named experiment segment in <code>accuracy_log</code></td>
+</tr>
+<tr>
+<td>Trust score</td>
+<td>Weight in <code>[0,1]</code> applied to participant votes</td>
+</tr>
+</tbody>
+</table>
+<h2 id="appendix-e--document-history">Appendix E — Document History</h2>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Date</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.0</td>
+<td>May 2026</td>
+<td>Initial research and viva guide</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<p><em>End of document. For setup and commands, see <a href="../README.md">README.md</a>.</em></p>
+
+</body>
+</html>

@@ -11,18 +11,15 @@ def load_ground_truth(csv_path="data/ground_truth.csv"):
 
 
 def run_round(db_round, participants, ground_truth, trust_scores=None,
-              urls_per_round=30, sim_round=None):
-    """
-    Execute one round. Writes all submissions to DB.
-
-    After writing, computes raw consensus and notifies adaptive participants
-    so they can update their flip rate for the next round.
-    """
+              urls_per_round=30, sim_round=None, conn=None, commit=True):
+    
     if sim_round is None:
         sim_round = db_round
 
     urls = random.sample(list(ground_truth.keys()), urls_per_round)
-    conn = get_connection()
+    own_conn = conn is None
+    if own_conn:
+        conn = get_connection()
     cur  = conn.cursor()
     rows = []
 
@@ -44,26 +41,32 @@ def run_round(db_round, participants, ground_truth, trust_scores=None,
         "VALUES (?, ?, ?, ?, ?)",
         rows,
     )
-    conn.commit()
-    conn.close()
+    if commit:
+        conn.commit()
 
     # Notify adaptive participants of consensus so they can adjust flip rate
     has_adaptive = any(getattr(p, 'adaptive', False) for p in participants)
     if has_adaptive:
-        consensus = get_consensus(db_round, trust_scores=None)
+        consensus = get_consensus(db_round, trust_scores=None, conn=conn)
         for p in participants:
             p.update_agreement_rate(consensus)
 
+    if own_conn:
+        conn.close()
 
-def get_consensus(round_num, trust_scores=None):
-    conn = get_connection()
+
+def get_consensus(round_num, trust_scores=None, conn=None):
+    own_conn = conn is None
+    if own_conn:
+        conn = get_connection()
     cur  = conn.cursor()
     cur.execute(
         "SELECT participant_id, url, label FROM submissions WHERE round_num = ?",
         (round_num,)
     )
     rows = cur.fetchall()
-    conn.close()
+    if own_conn:
+        conn.close()
 
     votes = {}
     for pid, url, label in rows:
@@ -75,8 +78,8 @@ def get_consensus(round_num, trust_scores=None):
     return {url: (1 if v[1] >= v[0] else 0) for url, v in votes.items()}
 
 
-def measure_accuracy(round_num, ground_truth, trust_scores=None):
-    consensus = get_consensus(round_num, trust_scores)
+def measure_accuracy(round_num, ground_truth, trust_scores=None, conn=None):
+    consensus = get_consensus(round_num, trust_scores, conn=conn)
 
     tp = fp = tn = fn = 0
     for url, pred in consensus.items():
@@ -103,8 +106,10 @@ def measure_accuracy(round_num, ground_truth, trust_scores=None):
     }
 
 
-def log_accuracy(round_num, metrics, condition):
-    conn = get_connection()
+def log_accuracy(round_num, metrics, condition, conn=None, commit=True):
+    own_conn = conn is None
+    if own_conn:
+        conn = get_connection()
     cur  = conn.cursor()
     cur.execute(
         "INSERT INTO accuracy_log (round_num, condition, accuracy, precision, recall, f1) "
@@ -113,5 +118,7 @@ def log_accuracy(round_num, metrics, condition):
          metrics["accuracy"], metrics["precision"],
          metrics["recall"],   metrics["f1"]),
     )
-    conn.commit()
-    conn.close()
+    if commit:
+        conn.commit()
+    if own_conn:
+        conn.close()

@@ -6,7 +6,7 @@
 import sys
 import json
 import random
-from modules.database    import init_db
+from modules.database    import init_db, get_connection
 from modules.participant import create_participants
 from modules.simulation  import load_ground_truth, run_round, measure_accuracy, log_accuracy
 from modules.defence     import DefenseEngine
@@ -31,7 +31,7 @@ URLS_PER_ROUND     = cfg.get("URLS_PER_ROUND",     30)
 SEED               = cfg.get("SEED",               42)
 
 
-def run_baseline(gt, offset=0):
+def run_baseline(gt, conn, offset=0):
     random.seed(SEED)
     participants = create_participants(
         n_total=N_TOTAL, n_malicious=0,
@@ -39,13 +39,16 @@ def run_baseline(gt, offset=0):
     )
     for r in range(1, N_ROUNDS + 1):
         run_round(r + offset, participants, gt,
-                  urls_per_round=URLS_PER_ROUND, sim_round=r)
-        metrics = measure_accuracy(r + offset, gt)
-        log_accuracy(r + offset, metrics, condition="baseline")
+                  urls_per_round=URLS_PER_ROUND, sim_round=r,
+                  conn=conn, commit=False)
+        metrics = measure_accuracy(r + offset, gt, conn=conn)
+        log_accuracy(r + offset, metrics, condition="baseline",
+                     conn=conn, commit=False)
+    conn.commit()
     print(f"[sandbox] baseline done  (offset={offset})")
 
 
-def run_attack(gt, attack_type, offset=0):
+def run_attack(gt, conn, attack_type, offset=0):
     random.seed(SEED)
     participants = create_participants(
         n_total=N_TOTAL, n_malicious=N_MALICIOUS,
@@ -55,13 +58,16 @@ def run_attack(gt, attack_type, offset=0):
     )
     for r in range(1, N_ROUNDS + 1):
         run_round(r + offset, participants, gt,
-                  urls_per_round=URLS_PER_ROUND, sim_round=r)
-        metrics = measure_accuracy(r + offset, gt)
-        log_accuracy(r + offset, metrics, condition=f"attack_{attack_type}")
+                  urls_per_round=URLS_PER_ROUND, sim_round=r,
+                  conn=conn, commit=False)
+        metrics = measure_accuracy(r + offset, gt, conn=conn)
+        log_accuracy(r + offset, metrics, condition=f"attack_{attack_type}",
+                     conn=conn, commit=False)
+    conn.commit()
     print(f"[sandbox] attack {attack_type} done  (offset={offset})")
 
 
-def run_defended(gt, attack_type, offset=0):
+def run_defended(gt, conn, attack_type, offset=0):
     random.seed(SEED)
     participants = create_participants(
         n_total=N_TOTAL, n_malicious=N_MALICIOUS,
@@ -74,24 +80,29 @@ def run_defended(gt, attack_type, offset=0):
 
     for r in range(1, N_ROUNDS + 1):
         run_round(r + offset, participants, gt,
-                  urls_per_round=URLS_PER_ROUND, sim_round=r)
+                  urls_per_round=URLS_PER_ROUND, sim_round=r,
+                  conn=conn, commit=True)
         trust  = defense.update(r, r + offset, gt)
-        metrics = measure_accuracy(r + offset, gt, trust_scores=trust)
-        log_accuracy(r + offset, metrics, condition=f"defended_{attack_type}")
+        metrics = measure_accuracy(r + offset, gt, trust_scores=trust, conn=conn)
+        log_accuracy(r + offset, metrics, condition=f"defended_{attack_type}",
+                     conn=conn, commit=True)
+    conn.commit()
     print(f"[sandbox] defended {attack_type} done  (offset={offset})")
 
 
 if __name__ == "__main__":
     init_db()
     gt = load_ground_truth()
+    conn = get_connection()
 
     print(f"[sandbox] config: {N_MALICIOUS} malicious, "
           f"accuracy={HONEST_ACCURACY}, flip={FLIP_RATE}")
 
-    run_baseline(gt,  offset=0)
-    run_attack(gt,   "whitelist", offset=N_ROUNDS)
-    run_attack(gt,   "blacklist", offset=N_ROUNDS * 2)
-    run_defended(gt, "whitelist", offset=N_ROUNDS * 3)
-    run_defended(gt, "blacklist", offset=N_ROUNDS * 4)
+    run_baseline(gt, conn, offset=0)
+    run_attack(gt, conn, "whitelist", offset=N_ROUNDS)
+    run_attack(gt, conn, "blacklist", offset=N_ROUNDS * 2)
+    run_defended(gt, conn, "whitelist", offset=N_ROUNDS * 3)
+    run_defended(gt, conn, "blacklist", offset=N_ROUNDS * 4)
 
+    conn.close()
     print("[sandbox] all phases complete")
